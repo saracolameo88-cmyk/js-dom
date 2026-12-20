@@ -6,10 +6,21 @@
 
 /*
   STEPS
-  1 - Preparazione: quali elementi della pagina mi servono?
-  2 -
-  3 -
+  1 - Preparazione: prendo gli elementi con la classe .in-saldo e i'id del paragrafo #conteggio-saldi
+  2 - prendo tutte le classi in saldo e gli aggiungo la classe evidenziato
+  3 - infine mi faccio dire quanti sono i libri in saldo
+
 */
 
 // # Il tuo codice
+const elementiInSaldo = document.querySelectorAll(".in-saldo");
+console.log(elementiInSaldo.length);
 
+const elementoConteggio = document.querySelector("#conteggio-saldi");
+console.log(elementoConteggio);
+
+elementiInSaldo.forEach((libro) => {
+  libro.classList.add("evidenziato");
+});
+
+elementoConteggio.innerText = `I libri in saldo sono: ${elementiInSaldo.length}`;
