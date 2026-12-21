@@ -12,10 +12,33 @@ const menuPizzeria = [
 
 /*
   STEPS
-  1 - Preparazione: quali elementi della pagina mi servono?
-  2 -
-  3 -
+  1 - mo servono l'id del bottone e lista pizze
+  2 - per prima cosa faccio vedere la lista all'apertura
+  3 - poi al click del pulsante faccio vedere sono le pizze sotto i 7 euro
 */
 
 // # Il tuo codice
+const elementoListaCompleta = document.querySelector('#lista-pizze');
+const elementoPizzaEconomica = document.querySelector('#pulsante-economiche');
 
+let listinoMenu = "";
+
+menuPizzeria.forEach((pizza) => {
+  listinoMenu += `<li>${pizza.nome}<span class="prezzo">  ${pizza.prezzo.toFixed(2)} €</span></li>`;
+});
+
+elementoListaCompleta.innerHTML = listinoMenu;
+
+elementoPizzaEconomica.addEventListener("click", () => {
+  console.log("click")
+  listinoMenu = "";
+  const pizzeEconomiche = menuPizzeria.filter((pizza) => {
+    if (pizza.prezzo < 7) {
+      return true
+    }
+  });
+  pizzeEconomiche.forEach((economica) => {
+    listinoMenu += `<li>${economica.nome}<span class="prezzo"> ${economica.prezzo.toFixed(2)} €</span></li>`;
+  });
+  elementoListaCompleta.innerHTML = listinoMenu;
+});
