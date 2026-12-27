@@ -12,4 +12,15 @@
 */
 
 // # Il tuo codice
+const elementoPassword = document.getElementById('campo-password');
+const elementoPulsante = document.getElementById('pulsante-mostra');
 
+elementoPulsante.addEventListener('click', () => {
+  if (elementoPassword.type === 'password') {
+    elementoPassword.type = 'text';
+    elementoPulsante.innerText = 'Nascondi';
+  } else {
+    elementoPassword.type = 'password';
+    elementoPulsante.innerText = 'Mostra';
+  }
+});
